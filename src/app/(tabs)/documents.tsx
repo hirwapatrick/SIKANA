@@ -1,12 +1,31 @@
-import { StyleSheet, View } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppIcon } from '../../../components/common/AppIcon';
 import { AppScreen } from '../../../components/common/AppScreen';
 import { AppText } from '../../../components/common/AppText';
 import { colors } from '../../../constants/colors';
+import { documentCategories } from '../../../constants/documentCategories';
 import { spacing } from '../../../constants/spacing';
 
 export default function DocumentsScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams<{
+    category?: string | string[];
+    q?: string | string[];
+  }>();
+  const query = getFirstParam(params.q).trim();
+  const categoryId = getFirstParam(params.category);
+  const category = documentCategories.find((item) => item.id === categoryId);
+  const emptyTitle = query
+    ? 'No matching documents'
+    : category
+      ? `No ${category.label.toLowerCase()} documents yet`
+      : 'Your library is empty';
+  const emptyDescription = query
+    ? `No saved documents match "${query}".`
+    : 'Scanned and imported documents will appear here.';
+
   return (
     <AppScreen>
       <AppText variant="title">Documents</AppText>
@@ -14,13 +33,28 @@ export default function DocumentsScreen() {
         <View style={styles.icon}>
           <AppIcon name="documents" tintColor={colors.primary} size={24} />
         </View>
-        <AppText variant="subtitle">Your library is empty</AppText>
+        <AppText variant="subtitle">{emptyTitle}</AppText>
         <AppText color={colors.textSecondary} style={styles.description}>
-          Scanned and imported documents will appear here.
+          {emptyDescription}
         </AppText>
+        {query || category ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.replace('/(tabs)/documents')}
+            style={styles.clearFilters}
+          >
+            <AppText variant="label" color={colors.primary}>
+              Clear filters
+            </AppText>
+          </Pressable>
+        ) : null}
       </View>
     </AppScreen>
   );
+}
+
+function getFirstParam(value?: string | string[]) {
+  return Array.isArray(value) ? (value[0] ?? '') : (value ?? '');
 }
 
 const styles = StyleSheet.create({
@@ -40,5 +74,8 @@ const styles = StyleSheet.create({
   },
   description: {
     textAlign: 'center',
+  },
+  clearFilters: {
+    padding: spacing.sm,
   },
 });
