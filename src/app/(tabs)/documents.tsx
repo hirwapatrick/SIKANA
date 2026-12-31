@@ -74,7 +74,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 18,
-    backgroundColor: colors.iconBackground,
     marginBottom: spacing.sm,
   },
   description: {
