@@ -8,6 +8,7 @@ import { AppText } from '../../components/common/AppText';
 export default function IndexRoute() {
   const progress = useRef(new Animated.Value(0.12)).current;
   const [ready, setReady] = useState(false);
+
   useEffect(() => {
     const animation = Animated.loop(Animated.sequence([
       Animated.timing(progress, { toValue: 1, duration: 850, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
@@ -17,19 +18,24 @@ export default function IndexRoute() {
     const timer = setTimeout(() => { animation.stop(); setReady(true); }, 1900);
     return () => { animation.stop(); clearTimeout(timer); };
   }, [progress]);
-  if (ready) return <Redirect href="/(auth)/welcome" />;
-  return <View style={s.container}>
-    <StatusBar style="light" />
-    <View style={s.mark}><AppIcon name="scan" tintColor="#43D98A" size={39} /></View>
-    <AppText style={s.name}>SIKANA</AppText>
-    <AppText style={s.tagline}>INTELLIGENT DOCUMENT WORKSPACE</AppText>
-    <View style={s.loading}>
-      <View style={s.track}><Animated.View style={[s.progress, { transform: [{ scaleX: progress }] }]} /></View>
-      <AppText style={s.loadingText}>PREPARING YOUR WORKSPACE</AppText>
+
+  if (ready) return <Redirect href="/(tabs)/home" />;
+
+  return (
+    <View style={s.container}>
+      <StatusBar style="light" />
+      <View style={s.mark}><AppIcon name="scan" tintColor="#43D98A" size={39} /></View>
+      <AppText style={s.name}>SIKANA</AppText>
+      <AppText style={s.tagline}>INTELLIGENT DOCUMENT WORKSPACE</AppText>
+      <View style={s.loading}>
+        <View style={s.track}><Animated.View style={[s.progress, { transform: [{ scaleX: progress }] }]} /></View>
+        <AppText style={s.loadingText}>PREPARING YOUR WORKSPACE</AppText>
+      </View>
+      <AppText style={s.footer}>PAPER TO DIGITAL. MADE SIMPLE.</AppText>
     </View>
-    <AppText style={s.footer}>PAPER TO DIGITAL. MADE SIMPLE.</AppText>
-  </View>;
+  );
 }
+
 const s = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#09110C', alignItems: 'center', justifyContent: 'center', padding: 28 },
   mark: { width: 94, height: 94, borderRadius: 29, backgroundColor: '#142C1E', borderWidth: 1, borderColor: '#28583B', alignItems: 'center', justifyContent: 'center', marginBottom: 21 },
