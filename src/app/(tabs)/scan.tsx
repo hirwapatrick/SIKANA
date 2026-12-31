@@ -334,8 +334,6 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
   },
   permissionIcon: {
     width: 56,
@@ -343,7 +341,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 18,
-    backgroundColor: colors.iconBackground,
     marginBottom: spacing.sm,
   },
   permissionCopy: {
@@ -357,8 +354,6 @@ const styles = StyleSheet.create({
   errorBox: {
     padding: spacing.md,
     borderWidth: 1,
-    borderColor: '#FECACA',
     borderRadius: 12,
-    backgroundColor: '#FEF2F2',
   },
 });
