@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { Redirect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -6,7 +6,7 @@ import { AppIcon } from '../../components/common/AppIcon';
 import { AppText } from '../../components/common/AppText';
 
 export default function IndexRoute() {
-  const progress = useRef(new Animated.Value(0.12)).current;
+  const [progress] = useState(() => new Animated.Value(0.12));
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
