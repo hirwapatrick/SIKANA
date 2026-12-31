@@ -46,7 +46,7 @@ export default function HomeTabScreen() {
       <View style={styles.brandRow}>
         <View style={styles.brand}>
           <View style={styles.brandMark}>
-            <AppIcon name="scan" tintColor={colors.primary} size={20} />
+            <AppIcon name="scan" tintColor={colors.accent} size={20} />
           </View>
           <AppText variant="label" style={styles.brandName}>
             SIKANA
@@ -82,18 +82,18 @@ export default function HomeTabScreen() {
 
       <View style={styles.summaryCard}>
         <View style={styles.summaryCopy}>
-          <AppText variant="label" color={colors.textSecondary}>
+          <AppText variant="label" color="#BBF7D0">
             DOCUMENTS SCANNED
           </AppText>
-          <AppText variant="display" style={styles.count}>
+          <AppText variant="display" color={colors.surface} style={styles.count}>
             0
           </AppText>
-          <AppText variant="caption" color={colors.textSecondary}>
+          <AppText variant="caption" color="#D1D5DB">
             Your saved documents will be counted here.
           </AppText>
         </View>
         <View style={styles.summaryIcon}>
-          <AppIcon name="documents" tintColor={colors.primary} size={24} />
+          <AppIcon name="documents" tintColor={colors.accent} size={24} />
         </View>
       </View>
 
@@ -103,7 +103,7 @@ export default function HomeTabScreen() {
           <QuickActionCard
             icon="scan"
             title="Scan document"
-            description="Camera scanning is coming next"
+            description="Capture a document page"
             onPress={openScanner}
           />
           <QuickActionCard
@@ -135,6 +135,7 @@ export default function HomeTabScreen() {
           {documentCategories.map((category) => (
             <CategoryChip
               key={category.id}
+              icon={category.icon}
               label={category.label}
               onPress={() => openCategory(category.id)}
             />
@@ -189,7 +190,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.iconBackground,
+    backgroundColor: colors.dark,
   },
   brandName: {
     letterSpacing: 1.1,
@@ -221,9 +222,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: spacing.xl,
     borderRadius: 20,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.dark,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.dark,
   },
   summaryCopy: {
     flex: 1,
@@ -239,7 +240,7 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.iconBackground,
+    backgroundColor: '#183A27',
   },
   section: {
     gap: spacing.md,

@@ -39,7 +39,7 @@ export function QuickActionCard({
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    minHeight: 142,
+    minHeight: 150,
     gap: spacing.sm,
     padding: spacing.lg,
     borderRadius: 18,
@@ -48,11 +48,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   icon: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 13,
+    borderRadius: 15,
     backgroundColor: colors.iconBackground,
     marginBottom: spacing.xs,
   },

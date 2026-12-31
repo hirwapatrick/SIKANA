@@ -17,6 +17,31 @@ const symbols = {
     android: 'person',
     web: 'person',
   },
+  handwriting: {
+    ios: 'pencil.and.outline',
+    android: 'edit_note',
+    web: 'edit_note',
+  },
+  business: {
+    ios: 'briefcase',
+    android: 'business_center',
+    web: 'business_center',
+  },
+  mixed: {
+    ios: 'square.stack.3d.up',
+    android: 'layers',
+    web: 'layers',
+  },
+  other: {
+    ios: 'folder',
+    android: 'folder',
+    web: 'folder',
+  },
+  arrowRight: {
+    ios: 'arrow.right',
+    android: 'arrow_forward',
+    web: 'arrow_forward',
+  },
 } satisfies Record<string, SymbolViewProps['name']>;
 
 export type AppIconName = keyof typeof symbols;
