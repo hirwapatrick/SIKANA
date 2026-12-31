@@ -12,7 +12,7 @@ function Section({title,children}:{title:string;children:ReactNode}) {
 }
 function Choice({label,selected,onPress}:{label:string;selected:boolean;onPress:()=>void}) {
  const {colors}=useAppPreferences();
- return <Pressable accessibilityRole="button" accessibilityState={{selected}} onPress={onPress} style={[styles.choice,{borderColor:selected?colors.primary:colors.border,backgroundColor:selected?colors.iconBackground:colors.surface}]}><AppText variant="label" color={selected?colors.primary:colors.text}>{label}</AppText>{selected?<AppIcon name="check" tintColor={colors.primary} size={16}/>:null}</Pressable>;
+ return <Pressable accessibilityRole="button" accessibilityState={{selected}} onPress={onPress} style={[styles.choice,{borderColor:selected?colors.primary:colors.border,backgroundColor:selected?colors.iconBackground:colors.surface}]}><AppText variant="label" color={selected?colors.primary:colors.text}>{label}</AppText>{selected?<AppText color={colors.primary}>✓</AppText>:null}</Pressable>;
 }
 export default function SettingsScreen(){
  const {theme,language,colors,t,setTheme,setLanguage}=useAppPreferences();
