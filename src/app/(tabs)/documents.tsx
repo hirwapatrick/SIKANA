@@ -4,12 +4,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppIcon } from '../../../components/common/AppIcon';
 import { AppScreen } from '../../../components/common/AppScreen';
 import { AppText } from '../../../components/common/AppText';
-import { colors } from '../../../constants/colors';
+import { useAppPreferences } from '../../context/AppPreferences';
 import { documentCategories } from '../../../constants/documentCategories';
 import { spacing } from '../../../constants/spacing';
 
 export default function DocumentsScreen() {
   const router = useRouter();
+  const { colors } = useAppPreferences();
   const params = useLocalSearchParams<{
     category?: string | string[];
     q?: string | string[];
@@ -29,8 +30,8 @@ export default function DocumentsScreen() {
   return (
     <AppScreen>
       <AppText variant="title">Documents</AppText>
-      <View style={styles.emptyState}>
-        <View style={styles.icon}>
+      <View style={[styles.emptyState, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <View style={[styles.icon, { backgroundColor: colors.iconBackground }]}>
           <AppIcon name="documents" tintColor={colors.primary} size={24} />
         </View>
         <AppText variant="subtitle">{emptyTitle}</AppText>
@@ -60,6 +61,10 @@ function getFirstParam(value?: string | string[]) {
 const styles = StyleSheet.create({
   emptyState: {
     alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: 24,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing.xl,
     paddingTop: spacing.xxxl,
     gap: spacing.md,
   },
