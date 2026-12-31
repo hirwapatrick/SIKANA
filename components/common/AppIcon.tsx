@@ -17,6 +17,11 @@ const symbols = {
     android: 'person',
     web: 'person',
   },
+  settings: {
+    ios: 'gearshape.fill',
+    android: 'settings',
+    web: 'settings',
+  },
   handwriting: {
     ios: 'pencil.and.outline',
     android: 'edit_note',
