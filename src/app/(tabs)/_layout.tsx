@@ -56,11 +56,11 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="profile"
+        name="settings"
         options={{
-          title: 'Profile',
+          title: 'Settings',
           tabBarIcon: ({ color, size }) => (
-            <AppIcon name="profile" tintColor={color} size={size} />
+            <AppIcon name="settings" tintColor={color} size={size} />
           ),
         }}
       />
