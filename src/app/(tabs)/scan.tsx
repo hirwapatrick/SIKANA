@@ -13,7 +13,7 @@ import { ScannerActionButton } from '../../../components/scanner/ScannerActionBu
 import { AppIcon } from '../../../components/common/AppIcon';
 import { AppScreen } from '../../../components/common/AppScreen';
 import { AppText } from '../../../components/common/AppText';
-import { colors } from '../../../constants/colors';
+import { useAppPreferences } from '../../context/AppPreferences';
 import { spacing } from '../../../constants/spacing';
 import { isSupportedImageAsset } from '../../utils/image-validation';
 
@@ -23,6 +23,7 @@ type SelectedImage = {
 };
 
 export default function ScanScreen() {
+  const { colors } = useAppPreferences();
   const cameraRef = useRef<CameraView>(null);
   const [permission, requestPermission] = useCameraPermissions();
   const [cameraReady, setCameraReady] = useState(false);
@@ -186,8 +187,8 @@ export default function ScanScreen() {
           </Pressable>
         </View>
       ) : (
-        <View style={styles.permissionPanel}>
-          <View style={styles.permissionIcon}>
+        <View style={[styles.permissionPanel, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+          <View style={[styles.permissionIcon, { backgroundColor: colors.iconBackground }]}>
             <AppIcon name="scan" tintColor={colors.primary} size={26} />
           </View>
           {!permission ? <ActivityIndicator color={colors.primary} /> : null}
@@ -212,7 +213,7 @@ export default function ScanScreen() {
       )}
 
       {errorMessage ? (
-        <View style={styles.errorBox} accessibilityRole="alert">
+        <View style={[styles.errorBox, { borderColor: colors.error, backgroundColor: colors.surface }]} accessibilityRole="alert">
           <AppText variant="caption" color={colors.error}>
             {errorMessage}
           </AppText>
