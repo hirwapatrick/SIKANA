@@ -1,4 +1,4 @@
-import { Pressable } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { AppIcon, type AppIconName } from '../common/AppIcon';
 import { AppText } from '../common/AppText';
 import { useAppPreferences } from '../../src/context/AppPreferences';
@@ -17,14 +17,29 @@ export function CategoryChip({ icon, label, onPress }: CategoryChipProps) {
       accessibilityRole="button"
       accessibilityLabel={`View ${label.toLowerCase()} documents`}
       onPress={onPress}
-      className="min-h-10 flex-row items-center justify-center gap-2 rounded-2xl border px-3"
-      style={({ pressed }) => ({
-        borderColor: colors.border,
-        backgroundColor: pressed ? colors.iconBackground : colors.surface,
-      })}
+      style={({ pressed }) => [
+        styles.container,
+        {
+          borderColor: colors.border,
+          backgroundColor: pressed ? colors.iconBackground : colors.surface,
+        },
+      ]}
     >
       <AppIcon name={icon} tintColor={colors.primary} size={16} />
       <AppText variant="caption" color={colors.text}>{label}</AppText>
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    minHeight: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 12,
+  },
+});

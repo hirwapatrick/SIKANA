@@ -1,4 +1,4 @@
-import { Pressable, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { AppIcon, type AppIconName } from '../common/AppIcon';
 import { AppText } from '../common/AppText';
 import { useAppPreferences } from '../../src/context/AppPreferences';
@@ -18,15 +18,17 @@ export function QuickActionCard({ icon, title, description, onPress }: QuickActi
       accessibilityRole="button"
       accessibilityLabel={`${title}. ${description}`}
       onPress={onPress}
-      className="min-h-36 flex-1 gap-2 rounded-3xl border p-4"
-      style={({ pressed }) => ({
-        backgroundColor: colors.surface,
-        borderColor: colors.border,
-        opacity: pressed ? 0.78 : 1,
-        transform: [{ scale: pressed ? 0.985 : 1 }],
-      })}
+      style={({ pressed }) => [
+        styles.container,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
+          opacity: pressed ? 0.78 : 1,
+          transform: [{ scale: pressed ? 0.985 : 1 }],
+        },
+      ]}
     >
-      <View className="mb-1 h-11 w-11 items-center justify-center rounded-2xl" style={{ backgroundColor: colors.iconBackground }}>
+      <View style={[styles.iconContainer, { backgroundColor: colors.iconBackground }]}>
         <AppIcon name={icon} tintColor={colors.primary} size={22} />
       </View>
       <AppText variant="label">{title}</AppText>
@@ -34,3 +36,22 @@ export function QuickActionCard({ icon, title, description, onPress }: QuickActi
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    minHeight: 144,
+    flex: 1,
+    gap: 8,
+    borderWidth: 1,
+    borderRadius: 24,
+    padding: 16,
+  },
+  iconContainer: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 16,
+    marginBottom: 4,
+  },
+});
